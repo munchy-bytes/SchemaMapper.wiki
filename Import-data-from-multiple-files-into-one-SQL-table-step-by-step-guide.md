@@ -174,25 +174,3 @@ smPasswords.InsertToSQLUsingStoredProcedure(dtAccess , connectionstring);
 **Result**
 
 ![sql result](https://user-images.githubusercontent.com/28642880/53771012-c7afcc80-3ee9-11e9-9c5b-435ca050fce5.PNG)
-
-------------------------------------
-
-<h1>Storing SchemaMapper information into XML</h1>
-
-You can save the `SchemaMapper` class into an XML file using the following method:
-
-```cs
-smPasswords.WriteToXml(Environment.CurrentDirectory + "\\SchemaMapper\\1.xml");
-```
-
-When you need it you can create a new `SchemaMapper` class based on the XML file: 
-
-```cs
-SchemaMapper smPasswords = new SchemaMapper(Environment.CurrentDirectory + "\\SchemaMapper\\1.xml");
-```
-
-Or you can load it into an existing `SchemaMapper` class:
-
-```cs
-smPassword.ReadFromXML(Environment.CurrentDirectory + "\\SchemaMapper\\1.xml");
-```
