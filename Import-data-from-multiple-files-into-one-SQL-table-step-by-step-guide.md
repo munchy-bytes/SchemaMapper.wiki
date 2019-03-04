@@ -159,16 +159,16 @@ smPasswords.CreateDestinationTable(con);
 **Insert using Bulk insert method**
 
 ```cs
-smPasswords.InsertToSQLUsingSQLBulk(dtExcel, con);
-smPasswords.InsertToSQLUsingSQLBulk(dtText, con);
-smPasswords.InsertToSQLUsingSQLBulk(dtAccess , con);
+smPasswords.InsertToSQLUsingSQLBulk(dtExcel, connectionstring);
+smPasswords.InsertToSQLUsingSQLBulk(dtText, connectionstring);
+smPasswords.InsertToSQLUsingSQLBulk(dtAccess , connectionstring);
 ```
 
 **Insert using stored procedure with table variable parameter**
 ```cs
-smPasswords.InsertToSQLUsingStoredProcedure(dtExcel, con);
-smPasswords.InsertToSQLUsingStoredProcedure(dtText, con);
-smPasswords.InsertToSQLUsingStoredProcedure(dtAccess , con);
+smPasswords.InsertToSQLUsingStoredProcedure(dtExcel, connectionstring);
+smPasswords.InsertToSQLUsingStoredProcedure(dtText, connectionstring);
+smPasswords.InsertToSQLUsingStoredProcedure(dtAccess , connectionstring);
 ```
 
 
