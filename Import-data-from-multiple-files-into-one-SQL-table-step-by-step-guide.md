@@ -64,7 +64,7 @@ SchemaMapper_Column smUserCol = new SchemaMapper_Column("User_Name", SchemaMappe
 SchemaMapper_Column smPassCol = new SchemaMapper_Column("Password", SchemaMapper_Column.ColumnDataType.Text);
 
 //Define AddedDate column and fill it with a fixed value = Date.Now
-SchemaMapper_Column smAddedDate = new SchemaMapper_Column("AddedDate", SchemaMapper_Column.ColumnDataType.Date,DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+SchemaMapper_Column smAddedDate = new SchemaMapper_Column("AddedDate", SchemaMapper_Column.ColumnDataType.Date,DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
    
 //Define UserAndPassword column with and expression = [User_Name] + '|' + [Password]
 SchemaMapper_Column smUserPasswordCol = new SchemaMapper_Column("UserAndPassword",SchemaMapper_Column.ColumnDataType.Text,true,"[User_Name] + '|' + [Password]");
