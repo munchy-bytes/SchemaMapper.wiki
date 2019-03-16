@@ -147,30 +147,33 @@ smPasswords.ChangeTableStructure(ref dtAccess );
 
 <h1>Importing to SQL</h1>
 
-1. To create the Destination Table we used the following command:
+1. First we have to create an SQL Server exporter class:
+
+```cs
+SchemaMapperDLL.Classes.Exporters.SqlServerExport exp = new SchemaMapperDLL.Classes.Exporters.SqlServerExport();
+```
+2. To create the Destination Table we used the following command:
 
 ```cs
 string connectionstring = @"Data Source=.\SQLINSTANCE;Initial Catalog=tempdb;integrated security=SSPI;";
-smPasswords.CreateDestinationTable(con);
+exp.CreateDestinationTable(smPasswords,con);
 ```
-
-2. At the end, we have to insert data into SQL. There are two methods to achieve that:
+3. At the end, we have to insert data into SQL. There are two methods to achieve that:
 
 **Insert using Bulk insert method**
 
 ```cs
-smPasswords.InsertToSQLUsingSQLBulk(dtExcel, connectionstring);
-smPasswords.InsertToSQLUsingSQLBulk(dtText, connectionstring);
-smPasswords.InsertToSQLUsingSQLBulk(dtAccess , connectionstring);
+exp.InsertUsingSQLBulk(smPasswords, dtExcel, connectionstring);
+exp.InsertUsingSQLBulk(smPasswords, dtText, connectionstring);
+exp.InsertUsingSQLBulk(smPasswords, dtAccess , connectionstring);
 ```
 
 **Insert using stored procedure with table variable parameter**
 ```cs
-smPasswords.InsertToSQLUsingStoredProcedure(dtExcel, connectionstring);
-smPasswords.InsertToSQLUsingStoredProcedure(dtText, connectionstring);
-smPasswords.InsertToSQLUsingStoredProcedure(dtAccess , connectionstring);
+exp.InsertToSQLUsingStoredProcedure(smPasswords, dtExcel, connectionstring);
+exp.InsertToSQLUsingStoredProcedure(smPasswords, dtText, connectionstring);
+exp.InsertToSQLUsingStoredProcedure(smPasswords, dtAccess , connectionstring);
 ```
-
 **Result**
 
 ![sql result](https://user-images.githubusercontent.com/28642880/53771012-c7afcc80-3ee9-11e9-9c5b-435ca050fce5.PNG)
